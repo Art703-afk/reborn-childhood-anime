@@ -52,10 +52,30 @@ npm run preview    # 预览构建产物
 推送到 `main` 分支后，GitHub Actions（`.github/workflows/deploy.yml`）会自动构建并发布到 GitHub Pages。
 首次使用需在仓库 Settings → Pages 中把 Source 设为 **GitHub Actions**。
 
+## 目录结构
+
+```text
+webstation/
+├─ src/                     # 游戏源码（Canvas 2D）
+│  ├─ game/                 # 地图 / 光照 / 玩家 / BOSS / 音频 / HUD / 主循环
+│  ├─ scenes/               # 标题揭示动画
+│  └─ config/               # 三位童年伙伴的文案与配色
+├─ public/assets/           # 站点静态资源（开场视频 / 混剪 / 占位背景）
+├─ docs/                    # 项目全览、视觉简报与打包 zip
+├─ .github/workflows/       # GitHub Pages 自动部署
+├─ _archive/                # 本地遗留素材归档（.gitignore，不参与构建与部署）
+├─ index.html
+├─ vite.config.js
+└─ package.json
+```
+
+> `node_modules/` 与 `dist/` 不进入仓库；`_archive/` 保存 3D 原型阶段的大体积原始素材（Blender GLB、Draco、重复视频、需求 PDF），仅供本地留存，可随时手动移出项目目录。
+
 ## 项目文档
 
 - `docs/PROJECT_BRIEF_FOR_GEMINI.md`：完整项目全览（流程 / 机制 / 数值 / 文件结构）
 - `docs/gemini_visual_pack/`：画面专项优化简报（给视觉协作模型使用）
+- `docs/Gemini_Visual_Pack_M14.zip`：以上视觉简报的打包版
 
 ## 素材说明
 
