@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1120'/%3E%3Cpath d='M16 4l3.6 7.3 8.1 1.2-5.9 5.7 1.4 8.1L16 22.5 8.8 26.3l1.4-8.1L4.3 12.5l8.1-1.2z' fill='%23ffd977'/%3E%3C/svg%3E" />
+    <title>重生之我在童年动画里躲 DDL · 暗夜星轨</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 启动页 -->
+      <section id="stage-start" class="stage">
+        <div class="start-bg"></div>
+        <div class="start-vignette"></div>
+        <div class="start-inner">
+          <p class="start-kicker">CHILDHOOD ANIME MEMORY · 暗夜星轨</p>
+          <h1 class="start-title">童年动漫回忆录</h1>
+          <p class="start-sub">被 DDL 与早八追杀的深夜，坠入失色的童年动画废墟——点亮三台记忆放映机，唤醒星猫、开心超人与洛洛！</p>
+          <button id="btn-start" class="start-cta">点击任意处 · 开启记忆回廊</button>
+          <p class="start-tip">建议开启声音 · 佩戴耳机体验</p>
+        </div>
+      </section>
+
+      <!-- 视频舞台（opening / mashup 共用） -->
+      <section id="stage-video" class="stage stage-hidden">
+        <video id="video-el" playsinline preload="auto"></video>
+      </section>
+
+      <!-- 电影级标题页 -->
+      <section id="stage-title" class="stage stage-hidden">
+        <canvas id="title-embers"></canvas>
+        <div class="title-reveal">
+          <div id="tr-old" class="tr-old">大三学生</div>
+          <div id="tr-beam" class="tr-beam"></div>
+          <h1 id="tr-main" class="tr-main">重生之我在童年动画里躲 DDL</h1>
+        </div>
+        <div id="stage-choices" class="choices">
+          <button id="btn-enter-world" class="choice-btn primary">▶ 闯入童年废墟</button>
+        </div>
+      </section>
+
+      <!-- 2D 俯视角恐怖潜行逃生 -->
+      <section id="stage-world" class="stage stage-hidden">
+        <canvas id="world-canvas" class="twod"></canvas>
+
+        <div id="world-hud" class="hud glass">
+          <p class="hud-title">重生之 · 童年动画废墟</p>
+          <p class="hud-tagline">被 DDL 与早八追杀的深夜，坠入失色的童年动画废墟——点亮三台记忆放映机，唤醒星猫、开心超人与洛洛！</p>
+          <p id="hud-objective">点亮记忆放映机 0/3 · 唤醒星猫、开心超人与洛洛</p>
+          <p class="hud-small hud-controls">WASD 移动 · Shift 疾跑 · C 蹲行 · E 互动 · 左键 脉冲 · 右键/F 手电</p>
+        </div>
+
+        <div id="vitals" class="glass">
+          <p id="hud-hp">❤❤❤</p>
+          <div class="bar-row">
+            <span class="bar-icon">🔦</span>
+            <div class="mini-bar"><div id="battery-fill"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-icon">🏃</span>
+            <div class="mini-bar"><div id="stamina-fill"></div></div>
+          </div>
+        </div>
+
+        <div id="top-right-cluster">
+          <canvas id="radar-canvas"></canvas>
+          <button id="btn-bgm" class="glass-btn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3v8.2"/><path d="M6.2 3l6-1.4v7.6"/><circle cx="4.6" cy="11.8" r="1.7"/><circle cx="10.6" cy="10.4" r="1.7"/></svg><span id="bgm-label">BGM 开</span></button>
+          <button id="btn-fullscreen" class="glass-btn"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.6V3h3.6"/><path d="M10.4 3H14v3.6"/><path d="M14 10.4V14h-3.6"/><path d="M6.6 14H3v-3.6"/></svg><span>全屏 F11</span></button>
+        </div>
+
+        <div id="status-pill" class="glass" data-state="stealth">
+          <span id="status-icon"></span>
+          <span id="status-text">暗影潜行</span>
+        </div>
+
+        <div id="hint-oneliner" class="stage-hidden">
+          走到亮起来的物件旁按 [E] · 左键强光脉冲反击 · 右键/F 关灯潜行
+        </div>
+
+        <div id="warning-banner" class="stage-hidden">⚠ 梦魇进入二阶段</div>
+
+        <div id="skill-bar" class="dock">
+          <div class="skill-slot locked" data-slot="1" data-skill="xingmao">
+            <span class="skill-key">1</span>
+            <span class="skill-icon"></span>
+            <div class="skill-meta">
+              <span class="skill-name">星猫守护</span>
+              <span class="skill-state">未唤醒</span>
+            </div>
+          </div>
+          <div class="skill-slot locked" data-slot="2" data-skill="chaoren">
+            <span class="skill-key">2</span>
+            <span class="skill-icon"></span>
+            <div class="skill-meta">
+              <span class="skill-name">开心冲刺</span>
+              <span class="skill-state">未唤醒</span>
+            </div>
+          </div>
+          <div class="skill-slot locked" data-slot="3" data-skill="luoluo">
+            <span class="skill-key">3</span>
+            <span class="skill-icon"></span>
+            <div class="skill-meta">
+              <span class="skill-name">洛洛机战雷达</span>
+              <span class="skill-state">未唤醒</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="interact-prompt" class="interact-prompt stage-hidden"></div>
+
+        <div id="qte-panel" class="glass stage-hidden">
+          <canvas id="qte-canvas" width="190" height="190"></canvas>
+          <p class="qte-hint">按 [空格] 命中金色区 · 进度 +40%</p>
+        </div>
+
+        <div id="upgrade-bar" class="stage-hidden"></div>
+
+        <div id="diary-toast" class="stage-hidden"></div>
+        <div id="rescue-banner" class="stage-hidden"><span class="rb-text"></span></div>
+        <div id="toast" class="toast stage-hidden"></div>
+
+        <div id="vignette-cinema"></div>
+        <div id="static-layer"></div>
+        <div id="alert-vignette"></div>
+        <div id="gate-alarm"></div>
+        <div id="damage-flash"></div>
+        <div id="speedlines"></div>
+
+        <div id="touch-ui" class="stage-hidden">
+          <div id="joy-zone"><div id="joy-knob"></div></div>
+          <div id="touch-buttons">
+            <button id="btn-touch-pulse" class="touch-btn">⚡<div class="touch-sub">强光</div></button>
+            <button id="btn-touch-e" class="touch-btn">E<div class="touch-sub">互动/长按</div></button>
+            <button id="btn-touch-f" class="touch-btn">手电<div class="touch-sub">开关</div></button>
+          </div>
+        </div>
+
+        <div id="loading-card" class="glass stage-hidden">
+          <p class="lc-title">正在构筑童年大世界</p>
+          <div class="lc-bar"><div class="lc-fill"></div></div>
+          <p class="lc-tech">2D 实时光影 · 遗迹光影 · 空间声场</p>
+        </div>
+
+        <div id="pause-overlay" class="stage-hidden">
+          <div class="pause-panel glass">
+            <p class="pause-title">已暂停</p>
+            <p class="pause-sub">Esc 或「继续游戏」恢复</p>
+            <button id="btn-resume" class="choice-btn primary">继续游戏</button>
+          </div>
+        </div>
+
+        <div id="win-screen" class="end-screen stage-hidden">
+          <div class="end-panel">
+            <h2 class="end-title win">逃离梦魇 · 记忆全部点亮</h2>
+            <div id="win-rank" class="win-rank" data-rank="S">S</div>
+            <p id="win-theme" class="end-theme">童年不是逃避现实的避风港，而是随时重启勇气的存档点。</p>
+            <p id="win-stats" class="end-stats"></p>
+            <div class="end-actions">
+              <button id="btn-archive" class="choice-btn gold">⬇ 保存「童年重启档案卡」PNG</button>
+              <button id="btn-win-mashup" class="choice-btn primary">🎬 重温完整童年回忆（51s 混剪）</button>
+              <button id="btn-replay" class="choice-btn ghost">再玩一局</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="fail-screen" class="end-screen stage-hidden">
+          <div class="end-panel">
+            <h2 class="end-title fail">你被梦魇吞没了…</h2>
+            <p id="fail-cause" class="end-theme"></p>
+            <p id="fail-stats" class="end-stats"></p>
+            <div class="end-actions">
+              <button id="btn-retry" class="choice-btn primary">再玩一局</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="fade-overlay" class="fade-overlay"></div>
+      <button id="btn-skip-all" class="skip-all stage-hidden">跳过开场 →</button>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

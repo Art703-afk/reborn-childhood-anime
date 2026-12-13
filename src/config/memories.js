@@ -1,0 +1,77 @@
+export const memories = [
+  {
+    id: "xingmao",
+    title: "快乐星猫",
+    tag: "2006 · 星空下的第一声喵",
+    companionLine: "还记得下午五点半的少儿频道吗？十二星座战士重新集结！",
+    castLine: "星猫 · 十二星座守护！",
+    color: "#fbbf24",
+    accent: "#7dd3fc",
+    quote: "快乐星猫，出发！把快乐送达宇宙的每个角落。",
+    story:
+      "放学冲回家，书包一丢，守着电视等那只黑白相间的小猫变身。它教会我们：哪怕世界再大，也要保持好奇与善良。",
+    position: [-38, 0, -4],
+    companion: {
+      key: "starcat",
+      image: "/assets/companions/starcat.png",
+      audio: "/assets/audio/starcat.mp3",
+    },
+    skill: {
+      slot: 1,
+      name: "星猫守护",
+      desc: "点亮星猫光环，3.5 秒内梦魇无法感知与伤害你",
+      cooldown: 14,
+      duration: 3.5,
+    },
+  },
+  {
+    id: "chaoren",
+    title: "开心超人",
+    tag: "2010 · 星星球的守护者",
+    companionLine: "灰心星球来袭也不怕，开心铁拳出击！",
+    castLine: "开心光线冲刺！",
+    color: "#f87171",
+    accent: "#facc15",
+    quote: "开心超人，变身！保护大家的笑容，就是我的使命。",
+    story:
+      "那一年，星星球的红色身影成了每个孩子的英雄梦。简单直接的热血，让我们相信：正义永远比困难快一步。",
+    position: [36, 0, 6],
+    companion: {
+      key: "happyheroes",
+      image: "/assets/companions/happyheroes.png",
+      audio: "/assets/audio/happyheroes.mp3",
+    },
+    skill: {
+      slot: 2,
+      name: "开心冲刺",
+      desc: "1.8 秒极速冲刺，期间免疫梦魇的冲击",
+      cooldown: 10,
+      duration: 1.8,
+    },
+  },
+  {
+    id: "luoluo",
+    title: "洛洛历险记",
+    tag: "2008 · 机战王的约定",
+    companionLine: "机车族永不言败，全图战术扫描已开启！",
+    castLine: "机战全图扫描！",
+    color: "#38bdf8",
+    accent: "#f43f5e",
+    quote: "洛洛，我们上！伙伴的意义，就是并肩到最后。",
+    story:
+      "遥控器在手中发烫的日子，幻想自己也能召唤机甲。多年后才明白，最珍贵的不是机甲，而是一起冒险的伙伴。",
+    position: [-16, 0, -38],
+    companion: {
+      key: "luoluo",
+      image: "/assets/companions/luoluo.png",
+      audio: "/assets/audio/luoluo.mp3",
+    },
+    skill: {
+      slot: 3,
+      name: "洛洛干扰",
+      desc: "电磁脉冲让梦魇瘫痪 4 秒，无法移动与感知",
+      cooldown: 18,
+      duration: 4,
+    },
+  },
+];
