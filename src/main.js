@@ -39,6 +39,7 @@ let world = null;
 let stageSwitched = false;
 let toastTimer = 0;
 let videoGuardTimer = 0;
+let videoStallTimer = 0;
 let lastWinStats = null;
 
 function unlockAudio() {
@@ -78,20 +79,27 @@ stageStart.addEventListener('pointerdown', startOpening, { once: true });
 
 function playGuarded(src, onDone, fallbackMs) {
   clearTimeout(videoGuardTimer);
-  videoEl.onerror = () => onDone();
-  videoEl.onended = () => onDone();
-  videoEl.src = src;
+  clearTimeout(videoStallTimer);
   let advanced = false;
   const advance = () => {
     if (advanced) return;
     advanced = true;
+    clearTimeout(videoGuardTimer);
+    clearTimeout(videoStallTimer);
     onDone();
   };
+  videoEl.onerror = advance;
+  videoEl.onended = advance;
   videoEl.ontimeupdate = () => {
     if (videoEl.duration && videoEl.currentTime >= videoEl.duration - 0.35) advance();
   };
-  videoGuardTimer = setTimeout(advance, fallbackMs);
+  videoEl.src = src;
   videoEl.play().catch(() => {});
+  /* 开头视频卡死兜底：7 秒内拿不到元数据就跳过（避免长时间黑屏） */
+  videoStallTimer = setTimeout(() => {
+    if (videoEl.readyState < 1) advance();
+  }, 7000);
+  videoGuardTimer = setTimeout(advance, fallbackMs);
 }
 
 function startOpening() {
@@ -99,16 +107,19 @@ function startOpening() {
   stageStart.classList.add('stage-hidden');
   stageVideo.classList.remove('stage-hidden');
   skipAllBtn.classList.remove('stage-hidden');
-  playGuarded('assets/opening.mp4', onOpeningDone, 28000);
+  playGuarded('assets/opening.mp4?v=2', onOpeningDone, 28000);
 }
 
 skipAllBtn.addEventListener('click', () => {
   clearTimeout(videoGuardTimer);
+  clearTimeout(videoStallTimer);
   skipEverythingToWorld();
 });
 
 async function skipEverythingToWorld() {
   skipAllBtn.classList.add('stage-hidden');
+  clearTimeout(videoGuardTimer);
+  clearTimeout(videoStallTimer);
   if (ceremony) {
     ceremony.dispose();
     ceremony = null;
@@ -128,6 +139,7 @@ function onOpeningDone() {
   if (stageSwitched) return;
   stageSwitched = true;
   clearTimeout(videoGuardTimer);
+  clearTimeout(videoStallTimer);
   videoEl.ontimeupdate = null;
   videoEl.onended = null;
 
