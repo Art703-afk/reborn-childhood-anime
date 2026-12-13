@@ -107,7 +107,7 @@ function startOpening() {
   stageStart.classList.add('stage-hidden');
   stageVideo.classList.remove('stage-hidden');
   skipAllBtn.classList.remove('stage-hidden');
-  playGuarded('assets/opening.mp4?v=2', onOpeningDone, 28000);
+  playGuarded('assets/opening.mp4?v=3', onOpeningDone, 28000);
 }
 
 skipAllBtn.addEventListener('click', () => {
@@ -253,7 +253,7 @@ async function replayMashupThenWorld() {
   stageWorld.classList.add('stage-hidden');
   stageVideo.classList.remove('stage-hidden');
   await setFade(false, 350);
-  playGuarded('assets/mashup.mp4', () => enterWorld(), 53000);
+  playGuarded('assets/mashup.mp4?v=2', () => enterWorld(), 53000);
 }
 
 btnReplay.addEventListener('click', restartWorld);
