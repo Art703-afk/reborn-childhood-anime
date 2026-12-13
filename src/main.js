@@ -95,10 +95,10 @@ function playGuarded(src, onDone, fallbackMs) {
   };
   videoEl.src = src;
   videoEl.play().catch(() => {});
-  /* 开头视频卡死兜底：7 秒内拿不到元数据就跳过（避免长时间黑屏） */
+  /* 开头视频卡死兜底：9 秒内元数据未就绪或始终没起播就跳过（避免长时间黑屏） */
   videoStallTimer = setTimeout(() => {
-    if (videoEl.readyState < 1) advance();
-  }, 7000);
+    if (videoEl.readyState < 1 || videoEl.currentTime < 0.2) advance();
+  }, 9000);
   videoGuardTimer = setTimeout(advance, fallbackMs);
 }
 
